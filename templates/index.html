@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encryption & Decryption Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Encryption & Decryption Tool</h1>
+            <p class="subtitle">Secure your messages and images with powerful encryption</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="message">📝 Message Encryption</button>
+            <button class="tab-btn" data-tab="image">🖼️ Image Encryption</button>
+        </div>
+
+        <!-- Message Encryption Tab -->
+        <div id="message" class="tab-content active">
+            <div class="section">
+                <h2>Encrypt or Decrypt Text Messages</h2>
+                
+                <div class="card">
+                    <label for="msg-input">Input Message / Encrypted Text</label>
+                    <textarea id="msg-input" placeholder="Enter your message to encrypt or encrypted text to decrypt..." rows="6"></textarea>
+                    
+                    <label for="msg-password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="msg-password" placeholder="Enter password">
+                        <button type="button" class="toggle-password" onclick="togglePassword('msg-password')">👁️</button>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="encryptMessage()">🔒 Encrypt Message</button>
+                        <button class="btn btn-secondary" onclick="decryptMessage()">🔓 Decrypt Message</button>
+                    </div>
+                    
+                    <div id="msg-result" class="result-box" style="display: none;">
+                        <label>Output</label>
+                        <textarea id="msg-output" readonly rows="6"></textarea>
+                        <button class="btn btn-copy" onclick="copyOutput()">📋 Copy to Clipboard</button>
+                    </div>
+                    
+                    <div id="msg-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Processing...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Encryption Tab -->
+        <div id="image" class="tab-content">
+            <div class="section">
+                <h2>Encrypt Images</h2>
+                
+                <div class="card">
+                    <div class="file-upload">
+                        <input type="file" id="encrypt-image-input" accept="image/*" onchange="previewImage('encrypt')">
+                        <label for="encrypt-image-input" class="file-label">
+                            <span class="file-icon">📁</span>
+                            <span id="encrypt-filename">Choose an image to encrypt</span>
+                        </label>
+                    </div>
+                    
+                    <div id="encrypt-preview" class="image-preview" style="display: none;">
+                        <img id="encrypt-preview-img" src="" alt="Preview">
+                    </div>
+                    
+                    <label for="encrypt-password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="encrypt-password" placeholder="Enter password">
+                        <button type="button" class="toggle-password" onclick="togglePassword('encrypt-password')">👁️</button>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" onclick="encryptImage()">🔒 Encrypt Image</button>
+                    
+                    <div id="encrypt-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Encrypting image...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Decrypt Images</h2>
+                
+                <div class="card">
+                    <div class="file-upload">
+                        <input type="file" id="decrypt-image-input" accept=".enc" onchange="handleEncryptedFile()">
+                        <label for="decrypt-image-input" class="file-label">
+                            <span class="file-icon">📁</span>
+                            <span id="decrypt-filename">Choose encrypted file (.enc)</span>
+                        </label>
+                    </div>
+                    
+                    <label for="decrypt-password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="decrypt-password" placeholder="Enter password">
+                        <button type="button" class="toggle-password" onclick="togglePassword('decrypt-password')">👁️</button>
+                    </div>
+                    
+                    <label for="image-extension">Original Image Format</label>
+                    <select id="image-extension">
+                        <option value=".png">PNG</option>
+                        <option value=".jpg">JPG</option>
+                        <option value=".jpeg">JPEG</option>
+                        <option value=".bmp">BMP</option>
+                        <option value=".gif">GIF</option>
+                    </select>
+                    
+                    <button class="btn btn-secondary btn-block" onclick="decryptImage()">🔓 Decrypt Image</button>
+                    
+                    <div id="decrypt-preview" class="image-preview" style="display: none;">
+                        <img id="decrypt-preview-img" src="" alt="Decrypted Image">
+                        <button class="btn btn-download" onclick="downloadDecryptedImage()">💾 Download Image</button>
+                    </div>
+                    
+                    <div id="decrypt-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Decrypting image...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🔒 Your data is encrypted using industry-standard algorithms (AES-128 with PBKDF2)</p>
+            <p>⚠️ Remember your password - encrypted data cannot be recovered without it!</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
